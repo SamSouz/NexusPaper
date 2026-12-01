@@ -1,0 +1,34 @@
+using NexusPaper.Domain.Entities;
+using NexusPaper.Domain.Enums;
+using NexusPaper.Application.DTOs;
+using NexusPaper.Application.Interfaces;
+using NexusPaper.Infrastructure.Transactions;
+
+namespace NexusPaper.Infrastructure.DAO;
+
+internal sealed class RelatorioDao(MySqlDataSession session) : DaoBase(session), IRelatorioDao
+{
+    public Task<IReadOnlyList<Venda>> ConsultarVendasAsync(DateTime? inicio = null, DateTime? fim = null, int? idUsuario = null, int? idCliente = null, StatusVenda? status = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT * FROM `Vendas` WHERE (@inicio IS NULL OR data_venda >= @inicio) AND (@fim IS NULL OR data_venda < @fim) AND (@idUsuario IS NULL OR id_usuario = @idUsuario) AND (@idCliente IS NULL OR id_cliente = @idCliente) AND (@status IS NULL OR status = @status) ORDER BY data_venda DESC,id_venda DESC", EntityReaders.ReadVenda, ct, ("@inicio", inicio), ("@fim", fim), ("@idUsuario", idUsuario), ("@idCliente", idCliente), ("@status", status));
+
+    public Task<IReadOnlyList<ProdutoVendidoDto>> ConsultarProdutosVendidosAsync(DateTime inicio, DateTime fim, int? idProduto = null, int? idCategoria = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT p.id_produto,p.nome,p.unidade_medida,SUM(i.quantidade) quantidade,SUM(i.desconto) desconto,SUM(i.total_item) faturamento FROM `ItensVenda` i JOIN `Vendas` v ON v.id_venda=i.id_venda JOIN `Produtos` p ON p.id_produto=i.id_produto WHERE v.status='FINALIZADA' AND v.data_venda >= @inicio AND v.data_venda < @fim AND (@idProduto IS NULL OR p.id_produto=@idProduto) AND (@idCategoria IS NULL OR p.id_categoria=@idCategoria) GROUP BY p.id_produto,p.nome,p.unidade_medida ORDER BY faturamento DESC,p.id_produto", r => new ProdutoVendidoDto(DbValue.Read<int>(r, "id_produto"), DbValue.Read<string>(r, "nome"), DbValue.Read<string>(r, "unidade_medida"), DbValue.Read<decimal>(r, "quantidade"), DbValue.Read<decimal>(r, "desconto"), DbValue.Read<decimal>(r, "faturamento")), ct, ("@inicio", inicio), ("@fim", fim), ("@idProduto", idProduto), ("@idCategoria", idCategoria));
+
+    public Task<IReadOnlyList<EstoqueRelatorioDto>> ConsultarEstoqueAsync(int? idProduto = null, int? idCategoria = null, string? situacao = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT x.* FROM (SELECT p.id_produto,p.sku,p.nome,p.unidade_medida,e.quantidade_atual saldo,p.estoque_minimo minimo,CASE WHEN e.quantidade_atual=0 THEN 'ZERADO' WHEN e.quantidade_atual<=p.estoque_minimo THEN 'BAIXO' ELSE 'NORMAL' END situacao FROM `Produtos` p JOIN `Estoque` e ON e.id_produto=p.id_produto WHERE (@idProduto IS NULL OR p.id_produto=@idProduto) AND (@idCategoria IS NULL OR p.id_categoria=@idCategoria)) x WHERE (@situacao IS NULL OR x.situacao=@situacao) ORDER BY x.nome,x.id_produto", r => new EstoqueRelatorioDto(DbValue.Read<int>(r, "id_produto"), DbValue.Read<string>(r, "sku"), DbValue.Read<string>(r, "nome"), DbValue.Read<string>(r, "unidade_medida"), DbValue.Read<decimal>(r, "saldo"), DbValue.Read<decimal>(r, "minimo"), DbValue.Read<string>(r, "situacao")), ct, ("@idProduto", idProduto), ("@idCategoria", idCategoria), ("@situacao", situacao));
+
+    public Task<IReadOnlyList<MovimentacaoEstoque>> ConsultarMovimentacoesAsync(DateTime? inicio = null, DateTime? fim = null, int? idProduto = null, int? idUsuario = null, TipoMovimentacaoEstoque? tipo = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT * FROM `MovimentacoesEstoque` WHERE (@inicio IS NULL OR data_movimentacao >= @inicio) AND (@fim IS NULL OR data_movimentacao < @fim) AND (@idProduto IS NULL OR id_produto=@idProduto) AND (@idUsuario IS NULL OR id_usuario=@idUsuario) AND (@tipo IS NULL OR tipo=@tipo) ORDER BY data_movimentacao DESC,id_movimentacao DESC", EntityReaders.ReadMovimentacaoEstoque, ct, ("@inicio", inicio), ("@fim", fim), ("@idProduto", idProduto), ("@idUsuario", idUsuario), ("@tipo", tipo));
+
+    public Task<IReadOnlyList<PedidoCompra>> ConsultarComprasAsync(DateTime? inicio = null, DateTime? fim = null, int? idFornecedor = null, StatusPedidoCompra? status = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT * FROM `PedidosCompra` WHERE (@inicio IS NULL OR data_pedido >= @inicio) AND (@fim IS NULL OR data_pedido < @fim) AND (@idFornecedor IS NULL OR id_fornecedor=@idFornecedor) AND (@status IS NULL OR status=@status) ORDER BY data_pedido DESC,id_pedido DESC", EntityReaders.ReadPedidoCompra, ct, ("@inicio", inicio), ("@fim", fim), ("@idFornecedor", idFornecedor), ("@status", status));
+
+    public Task<IReadOnlyList<RecebimentoRelatorioDto>> ConsultarRecebimentosAsync(DateTime inicio, DateTime fim, int? idPedido = null, int? idFornecedor = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT r.id_recebimento,r.id_pedido,p.id_produto,p.nome,p.unidade_medida,i.quantidade_recebida,r.data_recebimento FROM `RecebimentosCompra` r JOIN `ItensRecebimentoCompra` i ON i.id_recebimento=r.id_recebimento JOIN `Produtos` p ON p.id_produto=i.id_produto JOIN `PedidosCompra` pc ON pc.id_pedido=r.id_pedido WHERE r.data_recebimento>=@inicio AND r.data_recebimento<@fim AND (@idPedido IS NULL OR r.id_pedido=@idPedido) AND (@idFornecedor IS NULL OR pc.id_fornecedor=@idFornecedor) ORDER BY r.data_recebimento DESC,r.id_recebimento DESC,p.id_produto", r => new RecebimentoRelatorioDto(DbValue.Read<int>(r, "id_recebimento"), DbValue.Read<int>(r, "id_pedido"), DbValue.Read<int>(r, "id_produto"), DbValue.Read<string>(r, "nome"), DbValue.Read<string>(r, "unidade_medida"), DbValue.Read<decimal>(r, "quantidade_recebida"), DbValue.Read<DateTime>(r, "data_recebimento")), ct, ("@inicio", inicio), ("@fim", fim), ("@idPedido", idPedido), ("@idFornecedor", idFornecedor));
+
+    public Task<IReadOnlyList<PagamentoRelatorioDto>> ConsultarPagamentosAsync(DateTime inicio, DateTime fim, FormaPagamento? forma = null, StatusPagamento? status = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT forma_pagamento,status,SUM(valor) valor FROM `Pagamentos` WHERE data_pagamento>=@inicio AND data_pagamento<@fim AND (@forma IS NULL OR forma_pagamento=@forma) AND (@status IS NULL OR status=@status) GROUP BY forma_pagamento,status ORDER BY forma_pagamento,status", r => new PagamentoRelatorioDto(DbValue.Read<string>(r, "forma_pagamento"), DbValue.Read<string>(r, "status"), DbValue.Read<decimal>(r, "valor")), ct, ("@inicio", inicio), ("@fim", fim), ("@forma", forma), ("@status", status));
+
+    public Task<IReadOnlyList<Cliente>> ConsultarClientesAsync(string? termo = null, bool? ativo = null, CancellationToken ct = default) =>
+        QueryAsync("SELECT * FROM `Clientes` WHERE (@termo IS NULL OR LOCATE(@termo,nome)>0 OR LOCATE(@termo,cpf)>0) AND (@ativo IS NULL OR ativo=@ativo) ORDER BY nome,id_cliente", EntityReaders.ReadCliente, ct, ("@termo", termo), ("@ativo", ativo));
+}
