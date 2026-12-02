@@ -1,0 +1,210 @@
+erDiagram
+    Perfis {
+        inteiro id_perfil PK
+        texto nome
+        texto descricao
+    }
+    Usuarios {
+        inteiro id_usuario PK
+        inteiro id_perfil FK
+        texto nome
+        texto email
+        texto senha_hash
+        booleano ativo
+        datahora criado_em
+        datahora atualizado_em
+    }
+    Auditoria {
+        inteiro id_auditoria PK
+        inteiro id_usuario FK
+        texto acao
+        texto entidade
+        texto id_registro
+        texto descricao
+        datahora data_hora
+    }
+    Clientes {
+        inteiro id_cliente PK
+        texto nome
+        texto cpf
+        texto telefone
+        texto email
+        texto endereco
+        booleano ativo
+        datahora criado_em
+        datahora atualizado_em
+    }
+    Categorias {
+        inteiro id_categoria PK
+        texto nome
+        texto descricao
+        booleano ativo
+    }
+    Produtos {
+        inteiro id_produto PK
+        inteiro id_categoria FK
+        texto nome
+        texto descricao
+        texto codigo_barras
+        texto sku
+        texto unidade_medida
+        decimal preco_custo
+        decimal preco_venda
+        decimal estoque_minimo
+        booleano ativo
+        datahora criado_em
+        datahora atualizado_em
+    }
+    Fornecedores {
+        inteiro id_fornecedor PK
+        texto razao_social
+        texto nome_fantasia
+        texto cnpj
+        texto telefone
+        texto email
+        texto endereco
+        booleano ativo
+        datahora criado_em
+        datahora atualizado_em
+    }
+    FornecedorProduto {
+        inteiro id_fornecedor PK, FK
+        inteiro id_produto PK, FK
+        texto codigo_fornecedor
+        decimal custo_atual
+        booleano ativo
+    }
+    Vendas {
+        inteiro id_venda PK
+        inteiro id_cliente FK
+        inteiro id_usuario FK
+        datahora data_venda
+        decimal subtotal
+        decimal desconto
+        decimal total
+        texto status
+        datahora cancelado_em
+        inteiro cancelado_por FK
+        texto motivo_cancelamento
+    }
+    ItensVenda {
+        inteiro id_item_venda PK
+        inteiro id_venda FK
+        inteiro id_produto FK
+        inteiro id_promocao FK
+        decimal quantidade
+        decimal preco_unitario
+        decimal subtotal
+        decimal desconto
+        decimal total_item
+    }
+    Pagamentos {
+        inteiro id_pagamento PK
+        inteiro id_venda FK
+        texto forma_pagamento
+        decimal valor
+        decimal valor_recebido
+        decimal troco
+        datahora data_pagamento
+        texto status
+        datahora estornado_em
+    }
+    PedidosCompra {
+        inteiro id_pedido PK
+        inteiro id_fornecedor FK
+        inteiro id_usuario FK
+        datahora data_pedido
+        datahora data_previsao
+        texto status
+        decimal valor_total
+        texto observacao
+        datahora cancelado_em
+        inteiro cancelado_por FK
+        texto motivo_cancelamento
+    }
+    ItensPedidoCompra {
+        inteiro id_item_pedido PK
+        inteiro id_pedido FK
+        inteiro id_produto FK
+        decimal quantidade
+        decimal custo_unitario
+        decimal subtotal
+    }
+    RecebimentosCompra {
+        inteiro id_recebimento PK
+        inteiro id_pedido FK
+        inteiro id_usuario FK
+        datahora data_recebimento
+        texto documento_referencia
+        texto observacao
+    }
+    ItensRecebimentoCompra {
+        inteiro id_item_recebimento PK
+        inteiro id_recebimento FK
+        inteiro id_item_pedido FK
+        inteiro id_pedido FK
+        inteiro id_produto FK
+        decimal quantidade_recebida
+    }
+    Estoque {
+        inteiro id_estoque PK
+        inteiro id_produto FK
+        decimal quantidade_atual
+        datahora atualizado_em
+    }
+    MovimentacoesEstoque {
+        inteiro id_movimentacao PK
+        inteiro id_produto FK
+        inteiro id_usuario FK
+        inteiro id_item_venda FK
+        inteiro id_item_recebimento FK
+        texto tipo
+        decimal quantidade
+        decimal saldo_anterior
+        decimal saldo_posterior
+        datahora data_movimentacao
+        texto observacao
+    }
+    Promocoes {
+        inteiro id_promocao PK
+        texto nome
+        texto descricao
+        texto tipo_desconto
+        decimal valor_desconto
+        datahora data_inicio
+        datahora data_fim
+        booleano ativo
+    }
+    PromocaoProduto {
+        inteiro id_promocao PK, FK
+        inteiro id_produto PK, FK
+        booleano ativo
+    }
+    Perfis ||--o{ Usuarios : "id_perfil"
+    Usuarios ||--o{ Auditoria : "id_usuario"
+    Categorias ||--o{ Produtos : "id_categoria"
+    Fornecedores ||--o{ FornecedorProduto : "id_fornecedor"
+    Produtos ||--o{ FornecedorProduto : "id_produto"
+    Clientes o|--o{ Vendas : "id_cliente"
+    Usuarios ||--o{ Vendas : "id_usuario"
+    Usuarios o|--o{ Vendas : "cancelado_por"
+    Vendas ||--|{ ItensVenda : "id_venda"
+    Produtos ||--o{ ItensVenda : "id_produto"
+    Vendas ||--o{ Pagamentos : "id_venda"
+    Fornecedores ||--o{ PedidosCompra : "id_fornecedor"
+    Usuarios ||--o{ PedidosCompra : "id_usuario"
+    Usuarios o|--o{ PedidosCompra : "cancelado_por"
+    PedidosCompra ||--|{ ItensPedidoCompra : "id_pedido"
+    Produtos ||--o{ ItensPedidoCompra : "id_produto"
+    PedidosCompra ||--o{ RecebimentosCompra : "id_pedido"
+    Usuarios ||--o{ RecebimentosCompra : "id_usuario"
+    Produtos ||--|| Estoque : "id_produto"
+    Produtos ||--o{ MovimentacoesEstoque : "id_produto"
+    Usuarios ||--o{ MovimentacoesEstoque : "id_usuario"
+    Promocoes ||--o{ PromocaoProduto : "id_promocao"
+    Produtos ||--o{ PromocaoProduto : "id_produto"
+    PromocaoProduto o|--o{ ItensVenda : "id_promocao + id_produto"
+    RecebimentosCompra ||--|{ ItensRecebimentoCompra : "id_recebimento + id_pedido"
+    ItensPedidoCompra ||--o{ ItensRecebimentoCompra : "id_item_pedido + id_pedido + id_produto"
+    ItensVenda o|--|{ MovimentacoesEstoque : "id_item_venda + id_produto"
+    ItensRecebimentoCompra o|--|| MovimentacoesEstoque : "id_item_recebimento + id_produto"

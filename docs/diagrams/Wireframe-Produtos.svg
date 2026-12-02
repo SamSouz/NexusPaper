@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="Lato, sans-serif">
+<rect width="900" height="540" rx="12" fill="#0B1220"/>
+<rect x="0" y="0" width="172" height="540" rx="6" fill="#111C2E"/>
+<text x="17" y="35" font-size="18" font-weight="bold" fill="#22D3EE">NEXUS PAPER</text>
+<text x="20" y="87" font-size="14" font-weight="normal" fill="#E2E8F0">Dashboard</text>
+<text x="20" y="130" font-size="14" font-weight="normal" fill="#E2E8F0">Ponto de venda</text>
+<text x="20" y="173" font-size="14" font-weight="normal" fill="#E2E8F0">Vendas</text>
+<rect x="10" y="194" width="152" height="34" rx="6" fill="#183952"/>
+<text x="20" y="216" font-size="14" font-weight="normal" fill="#E2E8F0">Cadastros</text>
+<text x="20" y="259" font-size="14" font-weight="normal" fill="#E2E8F0">Estoque</text>
+<text x="20" y="302" font-size="14" font-weight="normal" fill="#E2E8F0">Compras</text>
+<text x="20" y="345" font-size="14" font-weight="normal" fill="#E2E8F0">Promoções</text>
+<text x="20" y="388" font-size="14" font-weight="normal" fill="#E2E8F0">Relatórios</text>
+<text x="20" y="431" font-size="14" font-weight="normal" fill="#E2E8F0">Administração</text>
+<text x="20" y="516" font-size="13" font-weight="normal" fill="#94A3B8">Sair</text>
+<rect x="174" y="0" width="726" height="52" rx="6" fill="#111C2E"/>
+<text x="194" y="32" font-size="19" font-weight="bold" fill="#F8FAFC">Produtos</text>
+<text x="720" y="32" font-size="13" font-weight="normal" fill="#94A3B8">Administrador</text>
+<text x="194" y="82" font-size="13" font-weight="normal" fill="#94A3B8">Cadastros / Produtos</text>
+<rect x="194" y="100" width="470" height="40" rx="6" fill="#172438" stroke="#334155"/>
+<text x="207" y="124" font-size="13" font-weight="normal" fill="#94A3B8">Pesquisar SKU, nome, categoria...</text>
+<rect x="681" y="101" width="199" height="38" rx="6" fill="#2563EB"/>
+<text x="695" y="125" font-size="14" font-weight="bold" fill="#FFFFFF">Novo produto</text>
+<rect x="194" y="155" width="686" height="363" rx="6" fill="#172438"/>
+<text x="209" y="181" font-size="15" font-weight="bold" fill="#E2E8F0">Lista de produtos</text>
+<text x="210" y="212" font-size="13" font-weight="normal" fill="#94A3B8">SKU               Produto                               Categoria             Saldo       Status</text>
+<text x="210" y="260" font-size="13" font-weight="normal" fill="#94A3B8">CAD-001       Caderno universitário          Cadernos             85           Ativo</text>
+<text x="210" y="308" font-size="13" font-weight="normal" fill="#94A3B8">CAN-001       Caneta azul                       Escrita                  150         Ativo</text>
+<text x="210" y="356" font-size="13" font-weight="normal" fill="#94A3B8">RES-001       Resma A4                          Papéis                  12           Ativo</text>
+<text x="210" y="480" font-size="13" font-weight="normal" fill="#94A3B8">Visualizar / Editar / Inativar / Reativar</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="Lato, sans-serif">
+<rect width="900" height="540" rx="12" fill="#0B1220"/>
+<rect x="0" y="0" width="172" height="540" rx="6" fill="#111C2E"/>
+<text x="17" y="35" font-size="18" font-weight="bold" fill="#22D3EE">NEXUS PAPER</text>
+<text x="20" y="87" font-size="14" font-weight="normal" fill="#E2E8F0">Dashboard</text>
+<text x="20" y="130" font-size="14" font-weight="normal" fill="#E2E8F0">Ponto de venda</text>
+<text x="20" y="173" font-size="14" font-weight="normal" fill="#E2E8F0">Vendas</text>
+<text x="20" y="216" font-size="14" font-weight="normal" fill="#E2E8F0">Cadastros</text>
+<rect x="10" y="237" width="152" height="34" rx="6" fill="#183952"/>
+<text x="20" y="259" font-size="14" font-weight="normal" fill="#E2E8F0">Estoque</text>
+<text x="20" y="302" font-size="14" font-weight="normal" fill="#E2E8F0">Compras</text>
+<text x="20" y="345" font-size="14" font-weight="normal" fill="#E2E8F0">Promoções</text>
+<text x="20" y="388" font-size="14" font-weight="normal" fill="#E2E8F0">Relatórios</text>
+<text x="20" y="431" font-size="14" font-weight="normal" fill="#E2E8F0">Administração</text>
+<text x="20" y="516" font-size="13" font-weight="normal" fill="#94A3B8">Sair</text>
+<rect x="174" y="0" width="726" height="52" rx="6" fill="#111C2E"/>
+<text x="194" y="32" font-size="19" font-weight="bold" fill="#F8FAFC">Estoque</text>
+<text x="720" y="32" font-size="13" font-weight="normal" fill="#94A3B8">Administrador</text>
+<text x="194" y="82" font-size="13" font-weight="normal" fill="#94A3B8">Logística / Controle de estoque</text>
+<rect x="194" y="100" width="216" height="84" rx="6" fill="#172438"/>
+<text x="206" y="121" font-size="13" font-weight="normal" fill="#94A3B8">Com saldo</text>
+<text x="206" y="160" font-size="25" font-weight="bold" fill="#4ADE80">47</text>
+<rect x="423" y="100" width="216" height="84" rx="6" fill="#172438"/>
+<text x="435" y="121" font-size="13" font-weight="normal" fill="#94A3B8">Estoque baixo</text>
+<text x="435" y="160" font-size="25" font-weight="bold" fill="#FBBF24">5</text>
+<rect x="652" y="100" width="216" height="84" rx="6" fill="#172438"/>
+<text x="664" y="121" font-size="13" font-weight="normal" fill="#94A3B8">Zerados</text>
+<text x="664" y="160" font-size="25" font-weight="bold" fill="#F87171">3</text>
+<rect x="194" y="202" width="686" height="316" rx="6" fill="#172438"/>
+<text x="209" y="228" font-size="15" font-weight="bold" fill="#E2E8F0">Estoque atual</text>
+<text x="210" y="251" font-size="13" font-weight="normal" fill="#94A3B8">Produto                            Unidade     Saldo       Mínimo      Situação</text>
+<text x="210" y="289" font-size="13" font-weight="normal" fill="#94A3B8">Caderno universitário       UN               85            20             Normal</text>
+<text x="210" y="331" font-size="13" font-weight="normal" fill="#94A3B8">Resma A4                          PCT              12            20             Baixo</text>
+<text x="210" y="373" font-size="13" font-weight="normal" fill="#94A3B8">Cola branca                       UN               0              10             Zerado</text>
+<rect x="210" y="459" width="200" height="38" rx="6" fill="#2563EB"/>
+<text x="224" y="483" font-size="14" font-weight="bold" fill="#FFFFFF">Ajustar estoque</text>
+<text x="441" y="484" font-size="13" font-weight="normal" fill="#94A3B8">Ver histórico</text>
+</svg>

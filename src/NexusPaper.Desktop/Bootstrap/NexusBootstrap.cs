@@ -1,6 +1,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NexusPaper.Application.Interfaces;
+using NexusPaper.Application.Security;
+using NexusPaper.Application.Services;
 using NexusPaper.Infrastructure.Connection;
 using NexusPaper.Infrastructure.Security;
 using NexusPaper.Infrastructure.Transactions;
@@ -36,6 +38,12 @@ internal static class NexusBootstrap
         services.AddSingleton<IDataSessionFactory, MySqlDataSessionFactory>();
         services.AddSingleton<IDatabaseDiagnostics, DatabaseDiagnostics>();
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
+        services.AddSingleton<SessionContext>();
+        services.AddSingleton<ISessionContext>(sp => sp.GetRequiredService<SessionContext>());
+        services.AddSingleton<IPermissionService, PermissionService>();
+        services.AddSingleton<AuditoriaService>();
+        services.AddSingleton<ErpService>();
+        services.AddSingleton<AuthService>(); // uma sessao de usuario por processo
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
     }
 }
